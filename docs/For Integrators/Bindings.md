@@ -8,5 +8,5 @@ Target | Project | Description
 -------|---------|------------
 JavaScript & TypeScript | [libpluto-js](https://github.com/PlutoLang/libpluto-js) | Provides `cwrap`s for C APIs, access to Emscripten module, and typings.
 HTML & JavaScript | [PlutoScript](https://github.com/PlutoLang/PlutoScript) | Provides `<script type="pluto">` and high-level APIs.
-JavaScript | [wasm-builds](https://github.com/PlutoLang/wasm-builds) | Various versions of Lua & Pluto. Emscripten modules only.
+JavaScript | [wasm-builds](https://github.com/PlutoLang/wasm-builds) | Various Emscripten builds of Lua & Pluto.
 Apache2 (PHP) | [pluto-backend](https://github.com/PlutoLang/pluto-backend) | Config & PHP scripts for Apache2 to execute Pluto scripts.
