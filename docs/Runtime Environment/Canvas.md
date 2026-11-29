@@ -93,12 +93,13 @@ Returns the canvas image as a BMP-encoded string.
 Returns the canvas image as a PNG-encoded string.
 #### Parameters
 1. The canvas instance.
+2. The compression level to use (0-9). Defaults to 6.
 ```pluto
 local { base64, canvas } = require "*"
 local c = new canvas(5, 5)
 c:fill(0xff0000)
 print("data:image/png;base64,"..base64.encode(c:topng()))
---> data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAIAAAACDbGyAAAAW0lEQVQIHQFQAK//AP8AAP8AAP8AAP8AAP8AAAD/AAD/AAD/AAD/AAD/AAAA/wAA/wAA/wAA/wAA/wAAAP8AAP8AAP8AAP8AAP8AAAD/AAD/AAD/AAD/AAD/AAD9fBjo3iScjwAAAABJRU5ErkJggg==
+--> data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAIAAAACDbGyAAAAD0lEQVR4AWP4z4CCKOUDAP18GOj/yTpRAAAAAElFTkSuQmCC
 ```
 
 ---
