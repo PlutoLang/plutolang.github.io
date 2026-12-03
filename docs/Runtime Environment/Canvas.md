@@ -109,6 +109,12 @@ print("data:image/png;base64,"..base64.encode(c:topng()))
 ```
 
 ---
+### `canvas.tostring`
+Returns the canvas image as a unicode string using ANSI escape codes. This requires the height of the canvas to be an even number; if it is not, a black line will be added to the bottom of the canvas.
+#### Parameters
+1. The canvas instance.
+
+---
 ### `canvas.tobwstring`
 Returns the canvas image as a black and white unicode string. This requires the height of the canvas to be an even number; if it is not, a black line will be added to the bottom of the canvas.
 #### Parameters
