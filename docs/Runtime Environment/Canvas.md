@@ -14,6 +14,12 @@ Creates a new canvas instance based on a BMP image.
 1. The BMP image as a string.
 
 ---
+### `canvas.png`
+Creates a new canvas instance based on a PNG image.
+#### Parameters
+1. The PNG image as a string.
+
+---
 ### `canvas.qrcode`
 Creates a new canvas instance containing a QR code.
 #### Parameters
@@ -93,13 +99,20 @@ Returns the canvas image as a BMP-encoded string.
 Returns the canvas image as a PNG-encoded string.
 #### Parameters
 1. The canvas instance.
+2. The compression level to use (0-9). Defaults to 6.
 ```pluto
 local { base64, canvas } = require "*"
 local c = new canvas(5, 5)
 c:fill(0xff0000)
 print("data:image/png;base64,"..base64.encode(c:topng()))
---> data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAIAAAACDbGyAAAAW0lEQVQIHQFQAK//AP8AAP8AAP8AAP8AAP8AAAD/AAD/AAD/AAD/AAD/AAAA/wAA/wAA/wAA/wAA/wAAAP8AAP8AAP8AAP8AAP8AAAD/AAD/AAD/AAD/AAD/AAD9fBjo3iScjwAAAABJRU5ErkJggg==
+--> data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAIAAAACDbGyAAAAD0lEQVR4AWP4z4CCKOUDAP18GOj/yTpRAAAAAElFTkSuQmCC
 ```
+
+---
+### `canvas.tostring`
+Returns the canvas image as a unicode string using ANSI escape codes. This requires the height of the canvas to be an even number; if it is not, a black line will be added to the bottom of the canvas.
+#### Parameters
+1. The canvas instance.
 
 ---
 ### `canvas.tobwstring`
