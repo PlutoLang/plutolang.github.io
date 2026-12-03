@@ -14,6 +14,12 @@ Creates a new canvas instance based on a BMP image.
 1. The BMP image as a string.
 
 ---
+### `canvas.png`
+Creates a new canvas instance based on a PNG image.
+#### Parameters
+1. The PNG image as a string.
+
+---
 ### `canvas.qrcode`
 Creates a new canvas instance containing a QR code.
 #### Parameters
