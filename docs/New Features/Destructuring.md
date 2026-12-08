@@ -53,6 +53,14 @@ local a = t.age
 local { n = name, a = age } = t
 ```
 
+This also supports the `["string"]` syntax, but in reverse:
+```pluto
+local { hi = ["Hello World"] } = {
+    ["Hello World"] = "Greetings to the planet earth"
+}
+print(hi) --> Greetings to the planet earth
+```
+
 ### Standard Library
 
 Table destructuring can be used to require multiple standard library modules at once using the '\*' module:
