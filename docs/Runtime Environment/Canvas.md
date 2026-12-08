@@ -64,6 +64,8 @@ Sets the color of the pixel at the given coordinates.
 2. The X coordinate.
 3. The Y coordinate.
 4. The color as an integer.
+### Returns
+The canvas instance.
 
 ---
 ### `canvas.fill`
@@ -71,6 +73,8 @@ Sets every pixel to the given color.
 #### Parameters
 1. The canvas instance.
 2. The color as an integer.
+### Returns
+The canvas instance.
 
 ---
 ### `canvas.size`
@@ -87,6 +91,8 @@ Multiplies the size of a canvas.
 #### Parameters
 1. The canvas instance.
 2. The multiplier. Must be 2 or higher.
+### Returns
+The canvas instance.
 
 ---
 ### `canvas.tobmp`
