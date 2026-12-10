@@ -295,7 +295,7 @@ Listener instances are obtained by calling [socket.listen](#socketlisten).
 ### `accept`
 Accepts an incoming client connection, waiting until there is one.
 #### Returns
-A new socket instance. The socket can be used as per usual, with the exception of the starttls function being unavailable.
+A new [socket](#socket-class) instance. The socket can be used as per usual, with the exception of the starttls function being unavailable.
 #### Multitasking
 - If there is an incoming client connection, this function returns immediately.
 - If there is not, it waits for one. Waiting means yielding if called inside a coroutine, and blocking otherwise.
