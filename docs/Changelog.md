@@ -4,6 +4,56 @@ sidebar_position: 9
 
 This page contains the changelogs from all [releases of Pluto](https://github.com/PlutoLang/Pluto/releases).
 
+## 0.14.0
+Compiler:
+- Improved table destructuring syntax to accept `["string"]` keys
+- Fixed `pluto_use` not always preventing enabled keywords to be used as names
+- Fixed issues with table/class members called 'end'
+- Fixed syntax error when last lambda parameter has a type hint
+- Fixed chained comparisons not working as expected when indexing into table
+
+Standard Library:
+- Crypto
+  - Added "gzip" to crypto.decompress
+  - Added "deflate", "gzip" and "zlib" to crypto.compress
+  - Added 64-bit parameter to crypto.lookup3
+- Socket
+  - Added socket.interfaces, socket.ipint, & socket.ipstring
+  - Added optional timeout parameter to socket.recv
+  - socket.listen and socket.bind now accept port 0 and return the port that was bound as the second return value
+- FFI
+  - Added 'bool' as a distinct type from 'u8'
+  - Added ffi.read(lightuserdata, size) and ffi.write(lightuserdata, size, data) overloads
+  - ffi.sizeof now takes primitives like `size_t`
+  - wrap can now be provided with "..." to produce a variadic call wrapper
+- String
+  - Added %b to string.format for binary (base 2) number formatting
+  - Added string.levenshtein
+- Canvas
+  - Added canvas.png & canvas.tostring
+  - Added compression level parameter to canvas.topng
+  - canvas.set, canvas.fill, & canvas.mulsize now return the canvas instance
+- Base58
+  - Added with encode & decode
+- Added utf8.from16 & utf8.to16
+- Added os.system
+- Added vector3.setsystem & vector3.getsystem
+- Added regex.split
+- Added http.eventstream
+- Added math.sdiv, math.udiv, math.smod, math.umod
+  - Deprecated global/base functions sdiv, udiv, smod, umod
+- Added os.unlink and io.unlink as aliases for os.remove and io.remove respectively
+- Optimized AES encryption & decryption
+- Fixed LZF decompression sometimes failing when decompressed size was not given
+- Fixed TLS certificate validation failing when the remote provides the CA cert's issuer cert
+
+For Integrators:
+- Added libpluto-wrapper.mjs & .d.mts (providing cwraps & typings, respectively) to simplify usage of Pluto compiled via Emscripten from JavaScript/TypeScript
+  - We still recommend using [libpluto-js](https://github.com/PlutoLang/libpluto-js) or similar projects, but this change makes such projects simpler, more complete and more robust.
+- Added global_State::colored_output
+- Added PLUTO_SAFE_DEBUG_LIB
+- Removed registry abstraction (lua_State::GetReg)
+
 ## 0.13.3
 Compiler:
 - Fixed local classes not being able to reference themselves
