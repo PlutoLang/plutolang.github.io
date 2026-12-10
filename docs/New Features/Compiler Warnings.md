@@ -45,7 +45,7 @@ Pluto warning: file.pluto:2: duplicate global declaration [global-shadow]
 ```
 To avoid excessive annoyance, this warning type is off by default. To enable it, scripters can use the [compile-time configuration](#compile-time-configuration) and integrators can define the `PLUTO_WARN_GLOBAL_SHADOW` macro.
 
-Furthermore, this only covers the globals 'table', 'string', and 'arg' by default. Integrators can overwrite the `PLUTO_COMMON_GLOBAL_NAMES` macro to change this list.
+Furthermore, this only covers the globals 'table', 'string', and 'arg' by default. Integrators can overwrite [the `PLUTO_COMMON_GLOBAL_NAMES` macro](<../For Integrators/luaconf#global-shadow>) to change this list.
 
 ### field-shadow
 This is raised when the same field is declared multiple times in a table constructor:
