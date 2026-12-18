@@ -40,6 +40,21 @@ You can define `PLUTO_COMPATIBLE_MODE` to enable [compatibility mode](<Compatibi
 Some integrators may wish to have ongoing compatibility with a different ecosystem without requiring their users to enable a compatibility setting or their scripters to need compromises like `pluto_use` or a 'pluto_' prefix. For that, we offer yet another compromise: define `PLUTO_PARANOID_KEYWORD_DETECTION` to have Pluto disable its keywords far more aggressively, allowing them to be used as names for globals across files or before their definition.
 ### Lua Linkability
 Define `PLUTO_LUA_LINKABLE` to disable changes to Pluto's headers that would cause your code to fail to link against Lua.
+### Mutable Loop Keys
+Lua 5.5 made the key variable in loops constant, so:
+```pluto
+for i=1,3 do
+    i = 2 -- this is now an error
+end
+```
+You can define `PLUTO_COMPAT_MUT_LOOP_KEYS` to have Pluto produce bytecode equivalent to:
+```pluto
+for i=1,3 do
+    local i = i
+    i = 2
+end
+```
+Writing to the implicitly-created local in this case will emit a parse-time deprecation warning.
 
 ## Infinite Loop Prevention
 Pluto can detect infinite loops by preventing too many successive iterations. This was implemented because game threads usually force users to call some sort of `yield` mechanism to return control to the game thread. In Pluto, you specify a hard bottleneck on iterations, then you specify a function pointer which should prevent ILP within the loop it's called in.
